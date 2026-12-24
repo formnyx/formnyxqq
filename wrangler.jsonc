@@ -1,0 +1,60 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "formnyxqq",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "preview_urls": false,
+  "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api",
+      "/api/*",
+      "/f/*",
+      "/s/*",
+      "/embed/*",
+      "/healthz",
+      "/thanks",
+      "/app",
+      "/setup",
+      "/login",
+      "/invite",
+      "/recover",
+    ],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "formnyx-install-db",
+      "migrations_dir": "migrations","database_id": "8b6cc638-af27-4fad-8d5b-0ae0dd3fa105",
+    },
+  ],
+  "queues": {
+    "producers": [{ "binding": "JOBS", "queue": "formnyx-install-jobs" }],
+    "consumers": [
+      {
+        "queue": "formnyx-install-jobs",
+        "max_batch_size": 1,
+        "max_retries": 3,
+      },
+    ],
+  },
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "ratelimits": [
+    {
+      "name": "AUTH_RATE",
+      "namespace_id": "731251",
+      "simple": { "limit": 12, "period": 60 },
+    },
+    {
+      "name": "INGEST_RATE",
+      "namespace_id": "731252",
+      "simple": { "limit": 60, "period": 60 },
+    },
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": { "invocation_logs": false },
+    "traces": { "enabled": false },
+  },
+}

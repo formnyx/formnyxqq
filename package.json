@@ -1,0 +1,77 @@
+{
+  "name": "formnyxqq",
+  "version": "0.1.0",
+  "description": "Open-source form builder, HTML form backend and shared inbox for Cloudflare Workers, with Amazon SES, Cloudflare Email and Resend notifications.",
+  "scripts": {
+    "setup": "node scripts/setup.mjs && wrangler types && wrangler d1 migrations apply DB --local",
+    "dev": "vite --strictPort",
+    "test:browser": "node tests/browser.mjs",
+    "test:site": "node tests/site.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "format": "prettier --write src shared worker scripts tests public/submit.js site/index.html site/styles.css vite.config.ts",
+    "build": "wrangler types && tsc && vite build",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run check:docs && npm test && npm run build && wrangler deploy --dry-run",
+    "verify": "npm run check && python -m unittest discover -s tests -v && npm run test:site && npm run test:browser",
+    "deploy": "node scripts/deploy.mjs",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "check:docs": "node scripts/check-docs.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/formnyx/formnyx.git"
+  },
+  "keywords": [
+    "form-builder",
+    "form-backend",
+    "html-forms",
+    "self-hosted",
+    "cloudflare-workers",
+    "cloudflare-d1",
+    "email-notifications",
+    "resend",
+    "amazon-ses",
+    "form-submissions"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/formnyx/formnyx/issues"
+  },
+  "homepage": "https://github.com/formnyx/formnyx#readme",
+  "dependencies": {
+    "@astryxdesign/core": "0.7.33",
+    "@astryxdesign/theme-neutral": "0.7.33",
+    "@stylexjs/stylex": "0.19.2",
+    "aws4fetch": "1.0.20",
+    "better-auth": "1.7.31",
+    "hono": "5.0.4",
+    "lucide-react": "1.94.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.72.3",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "wrangler": "4.176.2"
+  },
+  "private": true,
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "Use a new D1 database for this installation. The deploy command applies migrations."
+      },
+      "JOBS": {
+        "description": "Use a new queue. Keep the producer and consumer on the same queue."
+      }
+    }
+  }
+}

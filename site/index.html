@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Formnyx | Open-source form builder for Cloudflare Workers</title>
+    <meta
+      name="description"
+      content="Self-host a form builder and HTML form backend on Cloudflare Workers. No monthly Formnyx submission cap. Shared inbox and alerts via SES, Cloudflare Email or Resend."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:site_name" content="Formnyx" />
+    <meta
+      property="og:title"
+      content="Formnyx · A form builder and inbox on your own Cloudflare account"
+    />
+    <meta
+      property="og:description"
+      content="Connect any HTML form to your own Cloudflare D1 database. No monthly Formnyx submission cap. MIT licensed."
+    />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/formnyx/formnyx/main/site/assets/social.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Formnyx open-source form builder with a sample project inquiry"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Formnyx · Open-source form builder and inbox"
+    />
+    <meta
+      name="twitter:description"
+      content="Self-host forms, HTML endpoints and email notifications on Cloudflare Workers."
+    />
+    <meta
+      name="twitter:image"
+      content="https://raw.githubusercontent.com/formnyx/formnyx/main/site/assets/social.png"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Formnyx",
+        "description": "Self-hosted form builder, HTML form backend and team inbox for Cloudflare Workers.",
+        "codeRepository": "https://github.com/formnyx/formnyx",
+        "programmingLanguage": ["TypeScript", "Python"],
+        "runtimePlatform": "Cloudflare Workers",
+        "license": "https://github.com/formnyx/formnyx/blob/main/LICENSE",
+        "isAccessibleForFree": true
+      }
+    </script>
+    <script src="demo.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top"
+          ><img src="assets/icon.svg" width="32" height="32" alt="" />Formnyx</a
+        >
+        <nav aria-label="Main">
+          <a href="#how">How it works</a><a href="#compare">Compare</a
+          ><a href="#alerts">Alerts</a
+          ><a href="https://github.com/formnyx/formnyx/blob/main/docs/deploy.md"
+            >Docs</a
+          >
+        </nav>
+        <a href="https://github.com/formnyx/formnyx" class="github"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M9 22v-3.5c-4 1.3-4-2.5-6-3m12 6.5v-4a3.4 3.4 0 0 0-1-2.5c3.3-.4 6.5-1.6 6.5-7A5.3 5.3 0 0 0 19 5c.2-1 .2-2-.3-3-2.4 0-3.6 1.4-3.6 1.4A12 12 0 0 0 9 3.4S7.8 2 5.3 2c-.4 1-.5 2-.3 3a5.3 5.3 0 0 0-1.5 3.5c0 5.4 3.2 6.6 6.5 7A3.4 3.4 0 0 0 9 18"
+            /></svg
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <svg
+          class="ribbons"
+          aria-hidden="true"
+          viewBox="0 0 1440 640"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <path
+              id="route"
+              d="M-20 555C330 565 480 733 804 417S1240 215 1480 34"
+            />
+          </defs>
+          <use href="#route" transform="translate(0 0)" />
+          <use href="#route" transform="translate(0 10)" />
+          <use href="#route" transform="translate(0 20)" />
+          <use href="#route" transform="translate(0 30)" />
+          <use href="#route" transform="translate(0 40)" />
+          <use href="#route" transform="translate(0 50)" />
+          <use href="#route" transform="translate(0 60)" />
+          <use href="#route" transform="translate(0 70)" />
+          <use href="#route" transform="translate(0 80)" />
+          <use href="#route" transform="translate(0 90)" />
+          <use href="#route" transform="translate(0 100)" />
+          <use href="#route" transform="translate(0 110)" />
+          <use href="#route" transform="translate(0 120)" />
+          <use href="#route" transform="translate(0 130)" />
+          <use href="#route" transform="translate(0 140)" />
+          <use href="#route" transform="translate(0 150)" />
+          <use href="#route" transform="translate(0 160)" />
+          <use href="#route" transform="translate(0 170)" />
+          <use href="#route" transform="translate(0 180)" />
+          <use href="#route" transform="translate(0 190)" />
+          <use href="#route" transform="translate(0 200)" />
+          <use href="#route" transform="translate(0 210)" />
+          <use class="packet" href="#route" transform="translate(0 80)" />
+          <use class="packet late" href="#route" transform="translate(0 160)" />
+        </svg>
+        <div class="wrap hero-content">
+          <div class="intro">
+            <div class="eyebrow">
+              <span class="flag"></span>Open source · MIT license
+            </div>
+            <h1>Your forms.<br />Your <span>database.</span></h1>
+            <p>
+              Give any HTML form a backend on your own Cloudflare account. Build
+              hosted forms, share an inbox and get email alerts.
+            </p>
+            <div class="links">
+              <a
+                class="deploy"
+                href="https://deploy.workers.cloudflare.com/?url=https://github.com/formnyx/formnyx"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path
+                    d="M8 18H6a4 4 0 1 1 0-8 6 6 0 0 1 12-.3A4.2 4.2 0 1 1 18 18h-2M12 21V10m-4 4 4-4 4 4"
+                  /></svg
+                >Deploy to Cloudflare</a
+              ><a
+                href="https://github.com/formnyx/formnyx/blob/main/docs/deploy.md"
+                >Setup guide <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <p class="note">
+              No monthly Formnyx submission cap.
+              <a href="#limits">Usage limits apply.</a>
+            </p>
+          </div>
+          <div class="demo">
+            <div class="window">
+              <div class="caption">
+                <img
+                  src="assets/icon.svg"
+                  alt=""
+                  width="23"
+                  height="23"
+                />Formnyx <span class="slash">/</span>
+                <span id="demo-view">Preview</span
+                ><span class="demo-tag">Live demo</span>
+              </div>
+              <div class="card">
+                <div id="sample">
+                  <div class="meta">Contact form <span>01 / 01</span></div>
+                  <h2>Project inquiry</h2>
+                  <div class="example"><span>Your name</span>Alex Morgan</div>
+                  <div class="example">
+                    <span>What do you need?</span>A new website for our studio.
+                  </div>
+                  <button id="try" type="button">
+                    Try a sample submission <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+                <div id="receipt" hidden>
+                  <div class="meta">Project inquiry <span>Just now</span></div>
+                  <h2 tabindex="-1">Team inbox</h2>
+                  <div class="example">
+                    <span>New response</span><strong>Alex Morgan</strong>
+                  </div>
+                  <div class="example">
+                    <span>Assigned to Studio</span>A new website for our studio.
+                  </div>
+                  <button id="again" type="button">
+                    Back to sample form <span aria-hidden="true">↩</span>
+                  </button>
+                </div>
+                <p class="muted">Local preview · Nothing is sent</p>
+              </div>
+            </div>
+            <div class="chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <ellipse cx="12" cy="5" rx="8" ry="3" />
+                <path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0" />
+              </svg>
+              <div>
+                <b>Cloudflare D1</b
+                ><span id="demo-count">Ready to collect</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="feature" id="how">
+        <div class="wrap">
+          <div class="eyebrow">How it works</div>
+          <h2>From a form to a team inbox</h2>
+          <div class="cols">
+            <article>
+              <b>01</b>
+              <h3>Build or connect</h3>
+              <p>
+                Start with a contact form or survey. Publish a link or embed it.
+                Existing HTML forms can post directly to the endpoint.
+              </p>
+            </article>
+            <article>
+              <b>02</b>
+              <h3>Collect each response</h3>
+              <p>
+                Submissions land in your D1 database. A retry with the same key
+                and payload returns the original receipt.
+              </p>
+            </article>
+            <article>
+              <b>03</b>
+              <h3>Work from one inbox</h3>
+              <p>
+                Tag leads with rules, assign teammates, add private notes and
+                export a page of responses as CSV or JSON.
+              </p>
+            </article>
+          </div>
+          <img
+            class="product"
+            loading="lazy"
+            src="assets/studio.png"
+            width="1366"
+            height="880"
+            alt="Formnyx Studio sharing a published contact form with an HTML endpoint and hosted link"
+          />
+        </div>
+      </section>
+      <section id="alerts" class="wrap details">
+        <div>
+          <div class="eyebrow">Email notifications</div>
+          <h2>Choose how your team gets notified.</h2>
+          <p>
+            Connect Amazon SES, Cloudflare Email or Resend from the Alerts
+            screen. Verify a mailbox once. New live submissions automatically
+            queue a notification without including private answers.
+          </p>
+          <a href="https://github.com/formnyx/formnyx/blob/main/docs/email.md"
+            >Connect an email provider ↗</a
+          >
+        </div>
+        <img
+          class="product"
+          loading="lazy"
+          src="assets/alerts.png"
+          width="1366"
+          height="880"
+          alt="Formnyx project email setup with a choice of Cloudflare Email, Amazon SES and Resend"
+        />
+      </section>
+
+      <section id="compare" class="wrap">
+        <div class="eyebrow">Compare form backends</div>
+        <h2>How does Formnyx compare?</h2>
+        <p>
+          Choose a hosted service for managed infrastructure, or run Formnyx
+          when you want the database in your own account.
+        </p>
+        <table>
+          <caption>
+            Free starting allowances checked 23 December 2026. Follow each
+            provider’s link for current terms.
+          </caption>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Submissions</th>
+              <th>Hosting</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Formnyx</th>
+              <td>No monthly cap in the app</td>
+              <td>Your Cloudflare account</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a
+                  href="https://help.formspree.io/articles/account-management/account-limits"
+                  >Formspree ↗</a
+                >
+              </th>
+              <td>50 per month</td>
+              <td>Managed</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a href="https://web3forms.com/pricing">Web3Forms ↗</a>
+              </th>
+              <td>250 per month</td>
+              <td>Managed</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a href="https://formspark.io/pricing">Formspark ↗</a>
+              </th>
+              <td>250 to start, once</td>
+              <td>Managed</td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="limits">
+          Formnyx has no subscription fee. Request rate limits, Cloudflare plan
+          limits and email quotas still apply. You manage updates, backups and
+          any provider charges.
+        </p>
+        <a href="https://github.com/formnyx/formnyx/blob/main/docs/compare.md"
+          >Compare options and migrate an HTML form →</a
+        >
+      </section>
+      <section class="statement">
+        <div class="wrap">
+          <h2>Keep the form you built.<br />Own the responses it collects.</h2>
+          <a
+            class="deploy"
+            href="https://deploy.workers.cloudflare.com/?url=https://github.com/formnyx/formnyx"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M8 18H6a4 4 0 1 1 0-8 6 6 0 0 1 12-.3A4.2 4.2 0 1 1 18 18h-2M12 21V10m-4 4 4-4 4 4"
+              /></svg
+            >Deploy to Cloudflare</a
+          >
+        </div>
+      </section>
+      <section class="wrap faq">
+        <h2>Before you deploy</h2>
+        <details>
+          <summary>Do I need to generate any keys?</summary>
+          <p>
+            No. Confirm the Cloudflare resources and open the deployed site.
+            It guides you through copying a one-time owner code from your
+            Cloudflare dashboard.
+          </p>
+        </details>
+        <details>
+          <summary>Is Formnyx ready for customer data?</summary>
+          <p>
+            This is a preview release. Start with fictional responses and review
+            the
+            <a href="https://github.com/formnyx/formnyx/blob/main/todo.md"
+              >open release checks</a
+            >
+            before launch.
+          </p>
+        </details>
+        <details>
+          <summary>Do I need an email provider?</summary>
+          <p>
+            Only for notification emails. Responses are saved first. Choose one
+            provider per project and confirm a recipient in Alerts.
+          </p>
+        </details>
+        <details>
+          <summary>Can I use this for client sites?</summary>
+          <p>
+            The project is MIT licensed. You can use separate projects and roles
+            for teams or deploy a separate installation to each client’s
+            account.
+          </p>
+        </details>
+        <details>
+          <summary>Can I try Formnyx with a Cloudflare Free account?</summary>
+          <p>
+            Yes. We tested a small isolated installation with a Worker, D1 and a
+            Queue. Provider limits and delivery charges depend on your account
+            and traffic.
+            <a
+              href="https://github.com/formnyx/formnyx/blob/main/verification/evidence.md"
+              >See what was tested.</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary>Do I have to rebuild an existing contact form?</summary>
+          <p>
+            No. Create an Endpoint, publish it and point your HTML form’s POST
+            action at the new URL. You can also use fetch and JSON.
+          </p>
+        </details>
+        <details>
+          <summary>Where are the responses stored?</summary>
+          <p>
+            In the Cloudflare account you deploy to. You can export responses or
+            keep an optional offline copy.
+            <a href="https://github.com/formnyx/formnyx/blob/main/OPERATIONS.md"
+              >Read the backup guide.</a
+            >
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap nav">
+        <a class="brand" href="#top"
+          ><img src="assets/icon.svg" width="32" height="32" alt="" />Formnyx</a
+        >
+        <a href="https://github.com/formnyx/formnyx">Source</a>
+        <a href="https://github.com/formnyx/formnyx/blob/main/LICENSE"
+          >MIT license</a
+        >
+        <a href="https://github.com/formnyx/formnyx/blob/main/SECURITY.md"
+          >Data handling</a
+        >
+        <a href="https://github.com/formnyx/formnyx/blob/main/todo.md"
+          >Roadmap</a
+        >
+        <button id="copy" type="button">Copy project link</button>
+        <span id="copied" role="status"></span>
+      </div>
+    </footer>
+  </body>
+</html>
